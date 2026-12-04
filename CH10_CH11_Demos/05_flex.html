@@ -1,29 +1,304 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11-2 彈性版面 Flexbox</title>
-<style>
-/* 共用版面（教師不必逐行講） */
-body { font-family: Arial, "Microsoft JhengHei", sans-serif; color:#172b40; background:#f3f6fa; margin:0; padding:24px; line-height:1.55; }
-main {max-width:1060px; margin:auto;} h1{font-size:30px; margin:0 0 8px;} h2{font-size:21px; color:#124f72; margin:0 0 12px;} section{background:white; border:1px solid #c6d5e1; padding:18px; margin:20px 0; border-radius:8px; scroll-margin-top:12px;} .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;} .tag{font-weight:bold;margin:6px 0;font-family:Consolas,monospace;} .hint{font-size:15px;color:#43586e;} a{color:#12618b;} code{font-family:Consolas,monospace;} nav a{display:inline-block;margin-right:14px;} .demo-item{background:#b8e2eb;border:1px solid #4d8da4;padding:8px;box-sizing:border-box;}
-/* 本單元 CSS：依教學單尋找對應 class，修改後存檔、重新整理。 */
-.flex-demo{border:1px solid #8ca6ba;background:#edf5f8;padding:8px;gap:8px;}
-.flex-demo .demo-item{min-width:0;}
-.block-basic{display:block;}
-.block-basic .demo-item{margin-bottom:6px;}
-.flex-basic{display:flex;}
-.direction,.justify,.align,.wrap,.multi,.ordered,.self-align,.basis,.flex-layout{display:flex;}
-.direction{flex-direction:row;}
-.justify{justify-content:space-between;min-height:65px;}
-.align{align-items:stretch;height:130px;}
-.wrap{flex-wrap:wrap;width:270px;max-width:95%;}
-.wrap .demo-item{flex-basis:80px;}
-.multi{flex-wrap:wrap;align-content:space-between;align-items:flex-start;height:200px;width:270px;max-width:95%;}
-.multi .demo-item{flex-basis:80px;}
-.ordered .first{order:2;}
-.ordered .second{order:1;}
-.self-align{height:130px;align-items:flex-start;}
-.self-align .second{align-self:flex-end;}
-.basis .second{flex-basis:180px;}
-.flex-layout{gap:10px;}
-.flex-layout>div{flex-basis:33.333%;min-height:105px;}
-.layout-bar{background:#dbe3ea;padding:8px;}
-</style></head><body><main><nav><a href="index.html">回示範目錄</a></nav><h1>11-2 彈性版面 Flexbox</h1><p class="hint">教師操作：用編輯器開啟此檔，搜尋教學單上的選擇器；一次只改一項，存檔後重新整理。示範完可還原。</p><section id="s0"><h2>11-2 display: block 與 flex</h2><div class="compare"><div><p class="tag">block</p><div class="flex-demo block-basic"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div></div></div><div><p class="tag">flex</p><div class="flex-demo flex-basic"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div></div></div></div></section><section id="s1"><h2>11-2-1 flex-direction</h2><div class="flex-demo direction"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div></div></section><section id="s2"><h2>11-2-2 justify-content</h2><div class="flex-demo justify"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div></div></section><section id="s3"><h2>11-2-3 align-items</h2><div class="flex-demo align"><div class="demo-item first">A<br>第二行</div><div class="demo-item second">B</div><div class="demo-item third">C</div></div></section><section id="s4"><h2>11-2-4 flex-wrap</h2><div class="flex-demo wrap"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div><div class="demo-item ">E</div><div class="demo-item ">F</div><div class="demo-item ">G</div></div></section><section id="s5"><h2>11-2-5 align-content</h2><div class="flex-demo multi"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div><div class="demo-item ">E</div><div class="demo-item ">F</div><div class="demo-item ">G</div></div></section><section id="s6"><h2>11-2-6 order</h2><div class="flex-demo ordered"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div></div></section><section id="s7"><h2>11-2-7 align-self</h2><div class="flex-demo self-align"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div></div></section><section id="s8"><h2>11-2-8 flex-basis</h2><div class="flex-demo basis"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div></div></section><section id="s9"><h2>11-2 三欄整合</h2><div class="layout-bar">頁首</div><div class="flex-demo flex-layout"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div></div><div class="layout-bar">頁尾</div></section></main></body></html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>11-2 彈性版面 Flexbox</title>
+    <style>
+        /* 共用版面（教師不必逐行講） */
+        body {
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+            color: #172b40;
+            background: #f3f6fa;
+            margin: 0;
+            padding: 24px;
+            line-height: 1.55;
+        }
+
+        main {
+            max-width: 1060px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 0 0 8px;
+        }
+
+        h2 {
+            font-size: 21px;
+            color: #124f72;
+            margin: 0 0 12px;
+        }
+
+        section {
+            background: white;
+            border: 1px solid #c6d5e1;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 8px;
+            scroll-margin-top: 12px;
+        }
+
+        .compare {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+            gap: 14px;
+        }
+
+        .tag {
+            font-weight: bold;
+            margin: 6px 0;
+            font-family: Consolas, monospace;
+        }
+
+        .hint {
+            font-size: 15px;
+            color: #43586e;
+        }
+
+        a {
+            color: #12618b;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        nav a {
+            display: inline-block;
+            margin-right: 14px;
+        }
+
+        .demo-item {
+            background: #b8e2eb;
+            border: 1px solid #4d8da4;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        /* 本單元 CSS：依教學單尋找對應 class，修改後存檔、重新整理。 */
+        .flex-demo {
+            border: 1px solid #8ca6ba;
+            background: #edf5f8;
+            padding: 8px;
+            gap: 8px;
+        }
+
+        .flex-demo .demo-item {
+            min-width: 0;
+        }
+
+        .block-basic {
+            display: block;
+        }
+
+        .block-basic .demo-item {
+            margin-bottom: 6px;
+        }
+
+        .flex-basic {
+            display: flex;
+        }
+
+        .direction,
+        .justify,
+        .align,
+        .wrap,
+        .multi,
+        .ordered,
+        .self-align,
+        .basis,
+        .flex-layout {
+            display: flex;
+        }
+
+        .direction {
+            flex-direction: row;
+        }
+
+        .justify {
+            justify-content: space-between;
+            min-height: 65px;
+        }
+
+        .align {
+            align-items: stretch;
+            height: 130px;
+        }
+
+        .wrap {
+            flex-wrap: wrap;
+            width: 270px;
+            max-width: 95%;
+        }
+
+        .wrap .demo-item {
+            flex-basis: 80px;
+        }
+
+        .multi {
+            flex-wrap: wrap;
+            align-content: space-between;
+            align-items: flex-start;
+            height: 200px;
+            width: 270px;
+            max-width: 95%;
+        }
+
+        .multi .demo-item {
+            flex-basis: 80px;
+        }
+
+        .ordered .first {
+            order: 2;
+        }
+
+        .ordered .second {
+            order: 1;
+        }
+
+        .self-align {
+            height: 130px;
+            align-items: flex-start;
+        }
+
+        .self-align .second {
+            align-self: flex-end;
+        }
+
+        .basis .second {
+            flex-basis: 180px;
+        }
+
+        .flex-layout {
+            gap: 10px;
+        }
+
+        .flex-layout>div {
+            flex-basis: 33.333%;
+            min-height: 105px;
+        }
+
+        .layout-bar {
+            background: #dbe3ea;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <nav><a href="index.html">回示範目錄</a></nav>
+        <h1>11-2 彈性版面 Flexbox</h1>
+        <p class="hint">教師操作：用編輯器開啟此檔，搜尋教學單上的選擇器；一次只改一項，存檔後重新整理。示範完可還原。</p>
+        <section id="s0">
+            <h2>11-2 display: block 與 flex</h2>
+            <div class="compare">
+                <div>
+                    <p class="tag">block</p>
+                    <div class="flex-demo block-basic">
+                        <div class="demo-item first">A</div>
+                        <div class="demo-item second">B</div>
+                        <div class="demo-item third">C</div>
+                    </div>
+                </div>
+                <div>
+                    <p class="tag">flex</p>
+                    <div class="flex-demo flex-basic">
+                        <div class="demo-item first">A</div>
+                        <div class="demo-item second">B</div>
+                        <div class="demo-item third">C</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="s1">
+            <h2>11-2-1 flex-direction</h2>
+            <div class="flex-demo direction">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+            </div>
+        </section>
+        <section id="s2">
+            <h2>11-2-2 justify-content</h2>
+            <div class="flex-demo justify">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+            </div>
+        </section>
+        <section id="s3">
+            <h2>11-2-3 align-items</h2>
+            <div class="flex-demo align">
+                <div class="demo-item first">A<br>第二行</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+            </div>
+        </section>
+        <section id="s4">
+            <h2>11-2-4 flex-wrap</h2>
+            <div class="flex-demo wrap">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+                <div class="demo-item ">E</div>
+                <div class="demo-item ">F</div>
+                <div class="demo-item ">G</div>
+            </div>
+        </section>
+        <section id="s5">
+            <h2>11-2-5 align-content</h2>
+            <div class="flex-demo multi">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+                <div class="demo-item ">E</div>
+                <div class="demo-item ">F</div>
+                <div class="demo-item ">G</div>
+            </div>
+        </section>
+        <section id="s6">
+            <h2>11-2-6 order</h2>
+            <div class="flex-demo ordered">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+            </div>
+        </section>
+        <section id="s7">
+            <h2>11-2-7 align-self</h2>
+            <div class="flex-demo self-align">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+            </div>
+        </section>
+        <section id="s8">
+            <h2>11-2-8 flex-basis</h2>
+            <div class="flex-demo basis">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+            </div>
+        </section>
+        <section id="s9">
+            <h2>11-2 三欄整合</h2>
+            <div class="layout-bar">頁首</div>
+            <div class="flex-demo flex-layout">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+            </div>
+            <div class="layout-bar">頁尾</div>
+        </section>
+    </main>
+</body>
+
+</html>

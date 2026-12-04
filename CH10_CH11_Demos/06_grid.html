@@ -1,16 +1,197 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11-3 格線版面 Grid</title>
-<style>
-/* 共用版面（教師不必逐行講） */
-body { font-family: Arial, "Microsoft JhengHei", sans-serif; color:#172b40; background:#f3f6fa; margin:0; padding:24px; line-height:1.55; }
-main {max-width:1060px; margin:auto;} h1{font-size:30px; margin:0 0 8px;} h2{font-size:21px; color:#124f72; margin:0 0 12px;} section{background:white; border:1px solid #c6d5e1; padding:18px; margin:20px 0; border-radius:8px; scroll-margin-top:12px;} .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;} .tag{font-weight:bold;margin:6px 0;font-family:Consolas,monospace;} .hint{font-size:15px;color:#43586e;} a{color:#12618b;} code{font-family:Consolas,monospace;} nav a{display:inline-block;margin-right:14px;} .demo-item{background:#b8e2eb;border:1px solid #4d8da4;padding:8px;box-sizing:border-box;}
-/* 本單元 CSS：依教學單尋找對應 class，修改後存檔、重新整理。 */
-.grid-demo{display:grid;gap:8px;background:#edf5f8;border:1px solid #8ca6ba;padding:8px;}
-.grid-basic{display:grid;gap:0;}
-.columns{grid-template-columns:1fr 1fr 1fr;}
-.gaps{grid-template-columns:1fr 1fr 1fr;gap:20px 40px;}
-.rows{height:210px;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 2fr;}
-.nine{grid-template-columns:1fr 1fr 1fr;gap:10px;}
-.nine .demo-item{min-height:65px;}
-.layout-bar{background:#dbe3ea;padding:8px;}
-</style></head><body><main><nav><a href="index.html">回示範目錄</a></nav><h1>11-3 格線版面 Grid</h1><p class="hint">教師操作：用編輯器開啟此檔，搜尋教學單上的選擇器；一次只改一項，存檔後重新整理。示範完可還原。</p><section id="s0"><h2>11-3 display:grid</h2><div class="grid-demo grid-basic"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div><div class="demo-item ">E</div><div class="demo-item ">F</div></div></section><section id="s1"><h2>11-3-1 grid-template-columns</h2><div class="grid-demo columns"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div><div class="demo-item ">E</div><div class="demo-item ">F</div></div></section><section id="s2"><h2>11-3-2 gap</h2><div class="grid-demo gaps"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div><div class="demo-item ">E</div><div class="demo-item ">F</div><div class="demo-item ">G</div><div class="demo-item ">H</div><div class="demo-item ">I</div></div></section><section id="s3"><h2>11-3-3 grid-template-rows</h2><div class="grid-demo rows"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div><div class="demo-item ">E</div><div class="demo-item ">F</div></div></section><section id="s4"><h2>11-3 三欄九格</h2><div class="layout-bar">頁首</div><div class="grid-demo nine"><div class="demo-item first">A</div><div class="demo-item second">B</div><div class="demo-item third">C</div><div class="demo-item ">D</div><div class="demo-item ">E</div><div class="demo-item ">F</div><div class="demo-item ">G</div><div class="demo-item ">H</div><div class="demo-item ">I</div></div><div class="layout-bar">頁尾</div></section></main></body></html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>11-3 格線版面 Grid</title>
+    <style>
+        /* 共用版面（教師不必逐行講） */
+        body {
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+            color: #172b40;
+            background: #f3f6fa;
+            margin: 0;
+            padding: 24px;
+            line-height: 1.55;
+        }
+
+        main {
+            max-width: 1060px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 0 0 8px;
+        }
+
+        h2 {
+            font-size: 21px;
+            color: #124f72;
+            margin: 0 0 12px;
+        }
+
+        section {
+            background: white;
+            border: 1px solid #c6d5e1;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 8px;
+            scroll-margin-top: 12px;
+        }
+
+        .compare {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+            gap: 14px;
+        }
+
+        .tag {
+            font-weight: bold;
+            margin: 6px 0;
+            font-family: Consolas, monospace;
+        }
+
+        .hint {
+            font-size: 15px;
+            color: #43586e;
+        }
+
+        a {
+            color: #12618b;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        nav a {
+            display: inline-block;
+            margin-right: 14px;
+        }
+
+        .demo-item {
+            background: #b8e2eb;
+            border: 1px solid #4d8da4;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        /* 本單元 CSS：依教學單尋找對應 class，修改後存檔、重新整理。 */
+        .grid-demo {
+            display: grid;
+            gap: 8px;
+            background: #edf5f8;
+            border: 1px solid #8ca6ba;
+            padding: 8px;
+        }
+
+        .grid-basic {
+            display: grid;
+            gap: 0;
+        }
+
+        .columns {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .gaps {
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px 40px;
+        }
+
+        .rows {
+            height: 210px;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 2fr;
+        }
+
+        .nine {
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .nine .demo-item {
+            min-height: 65px;
+        }
+
+        .layout-bar {
+            background: #dbe3ea;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <nav><a href="index.html">回示範目錄</a></nav>
+        <h1>11-3 格線版面 Grid</h1>
+        <p class="hint">教師操作：用編輯器開啟此檔，搜尋教學單上的選擇器；一次只改一項，存檔後重新整理。示範完可還原。</p>
+        <section id="s0">
+            <h2>11-3 display:grid</h2>
+            <div class="grid-demo grid-basic">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+                <div class="demo-item ">E</div>
+                <div class="demo-item ">F</div>
+            </div>
+        </section>
+        <section id="s1">
+            <h2>11-3-1 grid-template-columns</h2>
+            <div class="grid-demo columns">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+                <div class="demo-item ">E</div>
+                <div class="demo-item ">F</div>
+            </div>
+        </section>
+        <section id="s2">
+            <h2>11-3-2 gap</h2>
+            <div class="grid-demo gaps">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+                <div class="demo-item ">E</div>
+                <div class="demo-item ">F</div>
+                <div class="demo-item ">G</div>
+                <div class="demo-item ">H</div>
+                <div class="demo-item ">I</div>
+            </div>
+        </section>
+        <section id="s3">
+            <h2>11-3-3 grid-template-rows</h2>
+            <div class="grid-demo rows">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+                <div class="demo-item ">E</div>
+                <div class="demo-item ">F</div>
+            </div>
+        </section>
+        <section id="s4">
+            <h2>11-3 三欄九格</h2>
+            <div class="layout-bar">頁首</div>
+            <div class="grid-demo nine">
+                <div class="demo-item first">A</div>
+                <div class="demo-item second">B</div>
+                <div class="demo-item third">C</div>
+                <div class="demo-item ">D</div>
+                <div class="demo-item ">E</div>
+                <div class="demo-item ">F</div>
+                <div class="demo-item ">G</div>
+                <div class="demo-item ">H</div>
+                <div class="demo-item ">I</div>
+            </div>
+            <div class="layout-bar">頁尾</div>
+        </section>
+    </main>
+</body>
+
+</html>
