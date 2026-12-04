@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>10-1 背景屬性</title>
+<style>
+/* 共用版面（教師不必逐行講） */
+body { font-family: Arial, "Microsoft JhengHei", sans-serif; color:#172b40; background:#f3f6fa; margin:0; padding:24px; line-height:1.55; }
+main {max-width:1060px; margin:auto;} h1{font-size:30px; margin:0 0 8px;} h2{font-size:21px; color:#124f72; margin:0 0 12px;} section{background:white; border:1px solid #c6d5e1; padding:18px; margin:20px 0; border-radius:8px; scroll-margin-top:12px;} .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;} .tag{font-weight:bold;margin:6px 0;font-family:Consolas,monospace;} .hint{font-size:15px;color:#43586e;} a{color:#12618b;} code{font-family:Consolas,monospace;} nav a{display:inline-block;margin-right:14px;} .demo-item{background:#b8e2eb;border:1px solid #4d8da4;padding:8px;box-sizing:border-box;}
+/* 本單元 CSS：依教學單尋找對應 class，修改後存檔、重新整理。 */
+.image-demo,.bgbox{height:130px;border:1px solid #7892a6;background-color:#f0f6fa;}
+.image-demo {background-image:url("wave.svg");}
+.bgbox {background-image:url("wave.svg");}
+.image-demo{background-repeat:repeat;}.bgbox{background-size:72px 45px;}
+.repeat{background-repeat:repeat;}
+.no-repeat{background-repeat:no-repeat;}
+.repeat-x{background-repeat:repeat-x;}
+.repeat-y{background-repeat:repeat-y;}
+.repeat-space{background-repeat:space;}
+.repeat-round{background-repeat:round;}
+.pos-left,.pos-center,.pos-right{background-repeat:no-repeat;}
+.pos-left{background-position:left top;}
+.pos-center{background-position:center center;}
+.pos-right{background-position:right bottom;}
+.attach{height:120px;overflow:auto;background-image:url("wave.svg");background-repeat:repeat;background-size:160px 100px;border:1px solid #7892a6;padding:8px;}
+.attach p{background:rgba(255,255,255,.88);margin:0 0 14px;}
+.attach-scroll{background-attachment:scroll;}
+.attach-fixed{background-attachment:fixed;}
+.attach-local{background-attachment:local;}
+.clip,.origin{height:72px;padding:18px;border:12px solid rgba(20,70,100,.35);background-color:#a5d8ed;background-image:url("wave.svg");background-size:72px 45px;}
+.clip-border{background-clip:border-box;}
+.clip-padding{background-clip:padding-box;}
+.clip-content{background-clip:content-box;}
+.origin{background-repeat:no-repeat;background-position:left top;background-clip:border-box;background-color:#f5f8fc;}
+.origin-border{background-origin:border-box;}
+.origin-padding{background-origin:padding-box;}
+.origin-content{background-origin:content-box;}
+.size-auto,.size-cover,.size-contain,.size-manual{background-repeat:no-repeat;background-position:center;height:170px;}
+.size-auto{background-size:auto;}
+.size-cover{background-size:cover;}
+.size-contain{background-size:contain;}
+.size-manual{background-size:80px 50px;}
+.shorthand{height:150px;border:1px solid #7892a6;background: #e8f5ff url("wave.svg") no-repeat center / cover;}
+</style></head><body><main><nav><a href="index.html">回示範目錄</a></nav><h1>10-1 背景屬性</h1><p class="hint">教師操作：用編輯器開啟此檔，搜尋教學單上的選擇器；一次只改一項，存檔後重新整理。示範完可還原。</p><section id="s1"><h2>10-1-1 background-image</h2><div class="image-demo">背景圖片示範</div></section><section id="s2"><h2>10-1-2 background-repeat</h2><div class="compare"><div><p class="tag">repeat</p><div class="bgbox repeat"></div></div><div><p class="tag">no-repeat</p><div class="bgbox no-repeat"></div></div><div><p class="tag">repeat-x</p><div class="bgbox repeat-x"></div></div><div><p class="tag">repeat-y</p><div class="bgbox repeat-y"></div></div><div><p class="tag">space</p><div class="bgbox repeat-space"></div></div><div><p class="tag">round</p><div class="bgbox repeat-round"></div></div></div></section><section id="s3"><h2>10-1-3 background-position</h2><div class="compare"><div><p class="tag">left top</p><div class="bgbox pos-left"></div></div><div><p class="tag">center center</p><div class="bgbox pos-center"></div></div><div><p class="tag">right bottom</p><div class="bgbox pos-right"></div></div></div></section><section id="s4"><h2>10-1-4 background-attachment</h2><p>分別捲動三個區塊的內容，再捲動整頁。</p><div class="compare"><div><p class="tag">scroll</p><div class="attach attach-scroll"><p>海洋科技日活動資訊第 1 段</p><p>海洋科技日活動資訊第 2 段</p><p>海洋科技日活動資訊第 3 段</p><p>海洋科技日活動資訊第 4 段</p><p>海洋科技日活動資訊第 5 段</p><p>海洋科技日活動資訊第 6 段</p><p>海洋科技日活動資訊第 7 段</p><p>海洋科技日活動資訊第 8 段</p><p>海洋科技日活動資訊第 9 段</p></div></div><div><p class="tag">fixed</p><div class="attach attach-fixed"><p>海洋科技日活動資訊第 1 段</p><p>海洋科技日活動資訊第 2 段</p><p>海洋科技日活動資訊第 3 段</p><p>海洋科技日活動資訊第 4 段</p><p>海洋科技日活動資訊第 5 段</p><p>海洋科技日活動資訊第 6 段</p><p>海洋科技日活動資訊第 7 段</p><p>海洋科技日活動資訊第 8 段</p><p>海洋科技日活動資訊第 9 段</p></div></div><div><p class="tag">local</p><div class="attach attach-local"><p>海洋科技日活動資訊第 1 段</p><p>海洋科技日活動資訊第 2 段</p><p>海洋科技日活動資訊第 3 段</p><p>海洋科技日活動資訊第 4 段</p><p>海洋科技日活動資訊第 5 段</p><p>海洋科技日活動資訊第 6 段</p><p>海洋科技日活動資訊第 7 段</p><p>海洋科技日活動資訊第 8 段</p><p>海洋科技日活動資訊第 9 段</p></div></div></div></section><section id="s5"><h2>10-1-5 background-clip</h2><div class="compare"><div><p class="tag">border-box</p><div class="clip clip-border">內容</div></div><div><p class="tag">padding-box</p><div class="clip clip-padding">內容</div></div><div><p class="tag">content-box</p><div class="clip clip-content">內容</div></div></div></section><section id="s6"><h2>10-1-6 background-origin</h2><div class="compare"><div><p class="tag">border-box</p><div class="origin origin-border">內容</div></div><div><p class="tag">padding-box</p><div class="origin origin-padding">內容</div></div><div><p class="tag">content-box</p><div class="origin origin-content">內容</div></div></div></section><section id="s7"><h2>10-1-7 background-size</h2><div class="compare"><div><p class="tag">auto</p><div class="bgbox size-auto"></div></div><div><p class="tag">cover</p><div class="bgbox size-cover"></div></div><div><p class="tag">contain</p><div class="bgbox size-contain"></div></div><div><p class="tag">80px 50px</p><div class="bgbox size-manual"></div></div></div></section><section id="s8"><h2>10-1-8 background 速記</h2><div class="shorthand"></div></section></main></body></html>
