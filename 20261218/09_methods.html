@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>物件、屬性與方法</title>
+</head>
+<body>
+    <h1>物件、屬性與方法</h1>
+    <pre id="result"></pre>
+    <script>
+        const student = {name: "小明"};
+        let result = "";
+        result += "姓名：" + student.name + "\n";
+        result += "去除空白：[" + "  HTML  ".trim() + "]\n";
+        result += "parseInt：" + Number.parseInt("12.5", 10) + "\n";
+        result += "toFixed：" + (12.345).toFixed(1) + "\n";
+        result += "round：" + Math.round(4.4) + "\n";
+        result += "floor：" + Math.floor(4.9);
+        document.getElementById("result").textContent = result;
+    </script>
+</body>
+</html>

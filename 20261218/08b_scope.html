@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>變數的有效範圍</title>
+</head>
+<body>
+    <h1>變數的有效範圍</h1>
+    <pre id="result"></pre>
+    <script>
+        let outside = "全域變數";
+        function show() {
+            let inside = "區域變數";
+            return outside + "、" + inside;
+        }
+        let result = show() + "\n" + outside;
+        if (true) {
+            let block = "區塊變數";
+            result += "\n" + block;
+        }
+        // result += inside; // 函式外不能直接讀取 inside
+        // result += block;  // 區塊外不能直接讀取 block
+        document.getElementById("result").textContent = result;
+    </script>
+</body>
+</html>

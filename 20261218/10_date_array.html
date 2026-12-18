@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>日期與陣列方法</title>
+</head>
+<body>
+    <h1>日期與陣列方法</h1>
+    <pre id="result"></pre>
+    <script>
+        const dt = new Date();
+        const topics = ["AI", "港灣"];
+        topics.push("網頁設計");
+        topics.push("資訊安全");
+        let result = "日期：" + dt.getFullYear() + "/" +
+            (dt.getMonth() + 1) + "/" + dt.getDate();
+        result += "\n主題數量：" + topics.length;
+        result += "\n主題：" + topics.join("、");
+        document.getElementById("result").textContent = result;
+    </script>
+</body>
+</html>

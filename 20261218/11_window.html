@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>瀏覽器對話框</title>
+</head>
+<body>
+    <h1>瀏覽器對話框</h1>
+    <button type="button" onclick="showAlert()">提示</button>
+    <button type="button" onclick="askName()">輸入姓名</button>
+    <button type="button" onclick="askConfirm()">確認</button>
+    <script>
+        function showAlert() {
+            window.alert("歡迎光臨！");
+        }
+        function askName() {
+            const name = window.prompt("姓名？");
+            if (name !== null) {
+                window.alert(name + "您好！");
+            }
+        }
+        function askConfirm() {
+            if (window.confirm("確定嗎？")) {
+                window.alert("已確認");
+            }
+        }
+    </script>
+</body>
+</html>
