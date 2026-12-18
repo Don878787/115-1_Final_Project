@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>陣列與 for 迴圈</title>
+</head>
+<body>
+    <h1>陣列與 for 迴圈</h1>
+    <pre id="result"></pre>
+    <script>
+        let scores = [80, 70, 90,60];
+        let total = 0;
+        let steps = "";
+        for (let i = 0; i < scores.length; i++) {
+            total += scores[i];
+            steps += "第 " + (i + 1) + " 筆後：" + total + "\n";
+        }
+        document.getElementById("result").textContent =
+            steps + "總分：" + total;
+    </script>
+</body>
+</html>

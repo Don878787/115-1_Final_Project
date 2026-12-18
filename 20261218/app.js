@@ -1,0 +1,1 @@
+document.getElementById("result").textContent = "外部 JavaScript 已執行";

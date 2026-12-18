@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>判斷成績</title>
+</head>
+<body>
+    <h1>判斷成績</h1>
+    <p id="result">等待判斷</p>
+    <script>
+        let score = 75;
+        const PASS = 60;
+        let result;
+        if (score >= PASS) {
+            result = "及格";
+        } else {
+            result = "不及格";
+        }
+        document.getElementById("result").textContent =
+            "分數：" + score + "，結果：" + result;
+    </script>
+</body>
+</html>

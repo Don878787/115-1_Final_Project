@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>運算子與型別轉換</title>
+</head>
+<body>
+    <h1>運算子與型別轉換</h1>
+    <pre id="result"></pre>
+    <script>
+        let score = 101;
+        let result = "";
+        result += "10 + 20 = " + (10 + 20) + "\n";
+        result += '"10" + "20" = ' + ("10" + "20") + "\n";
+        result += 'Number("10") + 20 = ' + (Number("10") + 20) + "\n";
+        result += '10 == "10"：' + (10 == "10") + "\n";
+        result += '10 === "10"：' + (10 === "10") + "\n";
+        result += "score >= 60：" + (score >= 60) + "\n";
+        result += "分數在 0～100：" + (score >= 0 && score <= 100) + "\n";
+        result += "任一條件成立：" + (score < 0 || score > 100) + "\n";
+        score += 5;
+        result += "加 5 分後：" + score;
+        document.getElementById("result").textContent = result;
+    </script>
+</body>
+</html>

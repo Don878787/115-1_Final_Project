@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>變數與型別</title>
+</head>
+<body>
+    <h1>變數與型別</h1>
+    <pre id="result"></pre>
+    <script>
+        let score = 75;
+        const PASS = 60;
+        let name = "小明";
+        let passed = true;
+        let scores = [80, 70, 90];
+        let student = {name: "小明", grade: 1};
+        score = 90;
+        // PASS = 70; // 常數不能重新指派
+        var oldScore = 70; // 教材也有 var
+        let notSet;
+        let empty = null;
+
+        document.getElementById("result").textContent =
+            "score = " + score + "\n" +
+            "PASS = " + PASS + "\n" +
+            "name = " + name + "\n" +
+            "passed = " + passed + "\n" +
+            "scores[1] = " + scores[1] + "\n" +
+            "student.name = " + student.name + "\n" +
+            "oldScore = " + oldScore + "\n" +
+            "notSet = " + notSet + "\n" +
+            "empty = " + empty;
+    </script>
+</body>
+</html>
